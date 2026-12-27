@@ -1,5 +1,7 @@
 # Kovka project brief
 
+Start with [the Kovka vision](vision.md) for the design principles and success criteria. This brief tracks the current experiment and what to do next.
+
 Kovka is a working name for a systems language designed for collaboration between engineers and coding agents. The engineer should be able to review intent, edge cases and evidence, then open the low-level code when layout, timing or hardware behavior matters.
 
 ## Where the design started

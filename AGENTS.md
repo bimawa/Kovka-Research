@@ -1,6 +1,6 @@
 # Research repository
 
-Read [the project brief](docs/handoff.md) and the relevant draft specification before proposing a change. Write project material in English.
+Read [the vision](docs/vision.md), [the project brief](docs/handoff.md) and the relevant draft specification before proposing a change. Write project material in English.
 
 - Keep specifications in `specs/`, architectural decisions in `docs/decisions/` and reproducible investigations in `research/`.
 - Give each contract an ID, revision, status, assumptions, observable behavior and at least one distinguishing example.

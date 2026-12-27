@@ -12,6 +12,7 @@ We are starting with a millisecond timer on a small RISC-V target. The experimen
 
 | Start here | Contents |
 | --- | --- |
+| [Project vision](docs/vision.md) | Why Kovka exists, who decides what and how to measure success |
 | [Project brief](docs/handoff.md) | Context for a new contributor or Codex session and the next experiment |
 | [Architecture](docs/architecture.md) | Proposed language, tool boundaries and evidence model |
 | [ADR-001](docs/decisions/ADR-001-workspace.md) | Repository layout and the first target |
