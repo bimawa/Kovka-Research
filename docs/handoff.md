@@ -4,7 +4,7 @@ Start with [the Kovka vision](vision.md) for the design principles and success c
 
 Kovka is a working name for a systems language designed for collaboration between engineers and coding agents. The engineer should be able to review intent, edge cases and evidence, then open the low-level code when layout, timing or hardware behavior matters.
 
-**Resume here:** [011 — offline paired judge](../research/011-offline-judge.md) pins the latest P1 run and [010](../research/010-peer-inputs.md) covers input parity. From `Kovka/`, run `sh scripts/check.sh` for tests, the RV32IMC library build and both host examples. The [roadmap](roadmap.md) separates the two offline gates from proposed model trials.
+**Resume here:** [012 — three-arm pilots](../research/012-three-arm-pilot.md) covers the local model runs. [010](../research/010-peer-inputs.md) covers input parity and [011](../research/011-offline-judge.md) the scripted judge. From `Kovka/`, run `sh scripts/check.sh` for tests, the RV32IMC library build and both host examples. This does not run inference. See the [roadmap](roadmap.md) for the larger study.
 
 ## Where the design started
 
@@ -32,9 +32,15 @@ Keep the shared diagnostic priority: zero pulse, duplicates in `KEYS` order, the
 
 Keep versions, exact base bytes or typed records, snapshot digests, checks and assumptions bound to each assignment. Never edit a contract to repair a candidate. Keep held-out data and verdicts out of feedback. Score first and last responses over all assignments, including invalid responses, timeouts and unknowns. The limit is three attempts, not three repairs. These are scripted controls, not model scores.
 
-## Next task — review a trial protocol before running it
+**Three-arm pilots.** Keep the Qwen3.5-4B CPU runs separate. The [interrupted pilot](../research/012-interrupted/README.md) recorded 26 of 240 planned first replies. None reached behavioral evaluation. The [completed pilot](../research/012-examples/README.md) used concrete response examples in all three formats. Four inputs × three seeds × three presentations gave 36 assignments, not 36 independent problems. Rust was a fixed six-slot baseline.
 
-Use [007](../research/007-agent-generation.md) to prepare a reviewable, costed protocol. Specify the two input presentations, tool budgets, public feedback, model and tokenizer versions, seeds and pairing order. Separate decoding constraints from the representation. Treat the published cases in 011 as public regressions; reserve new wordings, mutations and timestamps for a future blinded run. Do not run a model or spend money without separate authorization. Neither input is the preferred language syntax.
+**Same proposal, same verdict.** Identical Human and Machine edits must have zero semantic divergence. In [three-way replay](../research/012-examples/parity.md), **94/94 decoded proposals** preserved their actions, samples and verdicts across Rust, Human and Machine (21 distinct task–proposal pairs, 282 evaluations). Seven undecodable replies remained in the model scores. Agreement includes rejected proposals; it does not measure the model's ability to choose an answer.
+
+**Different proposals, different outcomes.** Machine passed 4/12 final assignments; Rust and Human each passed 0/12. Three passes kept correct inputs unchanged. Across all routes the model fixed 1/18 broken programs, supplied 0/9 valid clarifications and made 29 incorrect final `READY` claims. No general ranking follows. Use the two archive READMEs for offline replay, not new collection.
+
+## Next task — separate response format from example content
+
+Compare format-only constraints with concrete examples within each presentation under identical budgets. Vary example actions independently of the correct answer. Use fresh tasks with different correct tables, retain clean controls and vary the starting table independently of ambiguity. Keep same-proposal replay mandatory. The larger [007 study](../research/007-agent-generation.md) remains pending. Do not run a model or spend money without separate authorization.
 
 ## Open design questions
 

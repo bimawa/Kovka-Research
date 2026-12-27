@@ -12,7 +12,9 @@ Our first case is a five-second relay timer with a wrapping millisecond clock. T
 
 [Experiment 009](research/009-semantic-pipeline.md) records exhaustive checks of a finite transition model, bounded host comparisons of generated Rust and an RV32IMC library build. These results are not a formal proof or a board measurement.
 
-**P1 offline checks.** [Experiment 010](research/010-peer-inputs.md) compared independent Human (experimental text) and Machine (typed record) edits. All 216 tables agreed on canonical IR, contract verdicts and bounded replay. [Experiment 011](research/011-offline-judge.md) scores scripted repairs and clarification requests. A valid implementation alone does not answer an ambiguous requirement. The [model comparison](research/007-agent-generation.md) has not run.
+**P1 offline checks.** Identical Human and Machine edits must produce the same program and behavior. [Experiment 010](research/010-peer-inputs.md) found no divergence in canonical IR, contract verdicts or bounded replay across 216 tables. [Experiment 011](research/011-offline-judge.md) scores scripted repairs and clarification requests.
+
+**P1 model pilots.** [Experiment 012](research/012-three-arm-pilot.md) tested Rust, Human and Machine with Qwen3.5-4B on CPU. The [interrupted run](research/012-interrupted/README.md) is separate from the [completed pilot](research/012-examples/README.md) with concrete response examples. All 94 decoded proposals kept the same verdict across formats. Yet the model repaired only **1 of 18** broken programs. Three more passes preserved correct inputs. These four inputs establish no general winner. The [larger study](research/007-agent-generation.md) remains pending.
 
 ## Read the project
 
