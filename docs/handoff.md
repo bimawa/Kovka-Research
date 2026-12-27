@@ -4,6 +4,8 @@ Start with [the Kovka vision](vision.md) for the design principles and success c
 
 Kovka is a working name for a systems language designed for collaboration between engineers and coding agents. The engineer should be able to review intent, edge cases and evidence, then open the low-level code when layout, timing or hardware behavior matters.
 
+**Resume here:** [009 — the relay pipeline](../research/009-semantic-pipeline.md) records the P0 run, source snapshot, commands and bounds. Next, build the **P1 input parity harness** in [Kovka](https://github.com/bimawa/Kovka) before comparing models. The [roadmap](roadmap.md) separates those gates.
+
 ## Where the design started
 
 Comparing [Blood](https://github.com/anomalyco/blood) and [IDEKA](https://github.com/kvthweatt/IDEKA) raised a practical question. If an agent writes most of the implementation, how much code must a human read to know whether the program does the right thing?
@@ -12,25 +14,20 @@ A simple example revealed the problem. For a video player, “report a stall aft
 
 The relay experiment takes this idea to stateful behavior and a wrapping clock. See [CTR-001](../specs/CTR-001-relay-timer.md).
 
-## What exists
+## What P0 established
 
-- [Kovka](https://github.com/bimawa/Kovka) contains a Rust reference implementation, host tests, an example trace and a bare-metal library build check.
-- This repository records experiments and draft decisions.
-- [KnowledgeQuery](https://github.com/bimawa/KnowledgeQuery) is an independent Git and Markdown knowledge system. Its existing links can help locate implementation evidence.
+[003](../research/003-relay-policies.md) compared hand-written policies. [009](../research/009-semantic-pipeline.md) generated 216 typed relay tables and checked each against two fixed contracts. Within that set, **D** ([CTR-001 draft revision 1](../specs/CTR-001-relay-timer.md)) admitted only Ignore. **W** ([EXP-001 experimental revision 1](../specs/EXP-001-relay-choice.md)) admitted Ignore and Restart.
 
-Kovka syntax, a verifier, a compiler and a KnowledgeQuery adapter are proposals. No formal proof or hardware run is claimed.
+`Start 0, Start 1, Tick 5000` ms ends **OFF** for Ignore and **ON** for Restart. The same trace shows a defect under D and a choice under W. Both reject keeping the pulse on RESET. W does not revise D. Only a maintainer can approve a policy in a separate revision; rerun affected checks after any change.
 
-## Next task for Codex
+The [finite check](decisions/ADR-003-finite-relay.md) covers abstract transitions. Host replay compared generated Rust with the interpreter on bounded traces. The RV32IMC release libraries built; no board ran. None of this proves the lowering correct or measures an LLM.
 
-Build a host-side experiment that compares two candidate policies for a repeated START. Keep the existing reference policy intact. Implement the alternative in experiment code and search for a short trace that produces a different logical output. Report the first disagreement with the event times and both results.
+## Next task — compare inputs before comparing agents
 
-Acceptance criteria
-
-1. Exercise at least the ignore and restart policies. Identify a disagreement without requiring the reviewer to read Rust.
-2. Show that equivalent policies yield no witness within the stated search space. Document the exact bounds.
-3. Include a rollover trace and a START exactly at expiry.
-4. Run the existing workspace checks and report host and cross-target results separately.
-5. Leave policy approval to a human. Record the chosen rule in a new contract revision once approved.
+1. Give [Human and Machine](decisions/ADR-002-peer-inputs.md) the same editable fragment: six actions, fixed 5,000 ms pulse, unchanged expiry and sampling. Use experimental, hand-editable text and direct typed records independently. Both submit to `Program::from_rules`. Do not require a text round trip, adopt a grammar or choose a wire format.
+2. Exercise all 216 tables through both routes. Reorder rows and apply equivalent edits. Require identical canonical rules, contract verdicts and replay results. Map matching structural errors to text spans or record IDs. Test zero pulse, duplicate rows and missing `Active.Start` explicitly: omission is not W.
+3. Repair Restart under D by editing the candidate, never the contract. Under W, return the two allowed examples and their distinguishing trace for clarification. Keep the RESET defect, exact expiry and rollover as controls. Record failures as well as passes.
+4. Only after parity, run the [paired study](../research/007-agent-generation.md) with the same model, held-out cases and repair budget. Report correctness and confident mistakes alongside cost. Neither interface has won.
 
 ## Open design questions
 
@@ -40,4 +37,4 @@ Acceptance criteria
 - Which compiler or verification backend should be reused? Compare options on the same observable behavior.
 - What licenses should cover the code and the research material?
 
-See the [architecture](architecture.md), [prior work](../research/002-prior-work.md) and [repository decision](decisions/ADR-001-workspace.md).
+See the [architecture](architecture.md), [prior work](../research/002-prior-work.md), [repository decision](decisions/ADR-001-workspace.md) and [KnowledgeQuery integration limits](../research/008-traceability.md).

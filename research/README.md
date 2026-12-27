@@ -4,6 +4,13 @@
 | --- | --- | --- |
 | [001](001-relay-timer.md) | Can a five-second pulse survive counter rollover? | Host tests and cross-build |
 | [002](002-prior-work.md) | Which existing techniques should Kovka evaluate? | Source review |
+| [003](003-relay-policies.md) | When do Ignore and Restart first disagree? | Bounded host search over hand-written policies |
+| [004](004-language-core.md) | Can readers distinguish a requirement, an allowed choice and a missing rule? | Proposed notation and reader study |
+| [005](005-verification.md) | Is a disagreement a defect or a choice the contract permits? | Finite checker in 009; broader requirements checks proposed |
+| [006](006-lowering.md) | Can direct LLVM lowering match the Rust baseline? | Rust generation in 009; backend comparison and hardware probe proposed |
+| [007](007-agent-generation.md) | Can an agent repair a program through typed edits as well as through text? | Proposed paired trials; no LLM or reviewer results |
+| [008](008-traceability.md) | Which evidence still applies after a change? | KnowledgeQuery source review and offline adapter proposal |
+| [009](009-semantic-pipeline.md) | Can the same relay checks expose both a permitted choice and a broken RESET? | P0: exhaustive abstract transitions, bounded host replay of generated Rust and RV32IMC cross-build |
 
 ## Adding an experiment
 

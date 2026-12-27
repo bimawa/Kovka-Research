@@ -2,24 +2,31 @@
 
 Can an engineer catch a wrong implementation **and** an ambiguous requirement without reading a generated program line by line?
 
-We are starting with a millisecond timer on a small RISC-V target. The experiment separates three questions.
+Our first case is a five-second relay timer with a wrapping millisecond clock. The experiment separates three questions.
 
 1. **Intent** — What happens if START is pressed twice?
 2. **Implementation** — Does the timer honor the chosen policy across a clock rollover?
 3. **Target** — Which claims survive compilation and which require measurements on the board?
+
+**P0 result.** For `Start 0, Start 1, Tick 5000` (ms), Ignore ends **OFF** and Restart ends **ON**. Restart violates [CTR-001 draft revision 1](specs/CTR-001-relay-timer.md). The separate [EXP-001 research contract](specs/EXP-001-relay-choice.md) permits either choice on an unexpired pulse. The same trace now shows a decision for the reviewer. Neither policy is approved.
+
+[Experiment 009](research/009-semantic-pipeline.md) records exhaustive checks of a finite transition model, bounded host comparisons of generated Rust and an RV32IMC library build. These results are not a formal proof or a board measurement.
+
+**Next: P1.** Compare edits to the same relay rules through Human (experimental text) and Machine (typed records). Both must reach the same structural checks and canonical program without passing through each other. Test that parity before comparing LLM performance.
 
 ## Read the project
 
 | Start here | Contents |
 | --- | --- |
 | [Project vision](docs/vision.md) | Why Kovka exists, who decides what and how to measure success |
-| [Project brief](docs/handoff.md) | Context for a new contributor or Codex session and the next experiment |
+| [Project brief](docs/handoff.md) | Current results and the next task |
+| [Roadmap](docs/roadmap.md) | Experiments, dependencies and acceptance criteria |
 | [Architecture](docs/architecture.md) | Proposed language, tool boundaries and evidence model |
 | [ADR-001](docs/decisions/ADR-001-workspace.md) | Repository layout and the first target |
-| [CTR-001](specs/CTR-001-relay-timer.md) | Draft behavior, assumptions and concrete traces |
-| [Experiment 001](research/001-relay-timer.md) | Reproduction steps and limits of the initial results |
-| [Prior work](research/002-prior-work.md) | Sources and design questions |
-| [Research guide](research/README.md) | How to add an experiment |
+| [ADR-002](docs/decisions/ADR-002-peer-inputs.md) and [ADR-003](docs/decisions/ADR-003-finite-relay.md) | Decisions for the relay experiment: peer inputs and independent transition checks |
+| [CTR-001](specs/CTR-001-relay-timer.md) and [EXP-001](specs/EXP-001-relay-choice.md) | Draft rule (D) and weaker experimental rule (W), with assumptions and examples |
+| [Experiment 001](research/001-relay-timer.md) and [003](research/003-relay-policies.md) | Rollover counterexample and bounded search over hand-written policies |
+| [Prior work](research/002-prior-work.md) and [research log](research/README.md) | Sources, proposals, run reports and how to add an experiment |
 
 ## Set up the workspace
 

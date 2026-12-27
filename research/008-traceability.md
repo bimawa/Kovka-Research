@@ -1,0 +1,27 @@
+# 008 — Which relay evidence still applies?
+
+**Question** — Can an offline reviewer distinguish a link to the relay code from evidence about the exact rule, implementation and device under review?
+
+**Status** — Source review and adapter proposal. No KnowledgeQuery execution, integration or policy approval. Keep KnowledgeQuery unchanged; use its links for navigation, not to select build inputs.
+
+## What KnowledgeQuery can locate
+
+At `471790c`, the [general indexer](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/indexer.rs#L35-L54) walks Markdown recursively. The [full trace scan](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/docs.rs#L300-L336) lists `docs/<category>/*.md`, not `specs/CTR-001-relay-timer.md`. [Incremental indexing](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/check.rs#L347-L388) tries added or modified Markdown directly, but the [filename prefixes](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/docs.rs#L95-L120) include neither `CTR-` nor `ctr-`. Moving the file alone would not help.
+
+Even in `docs/04-technical-design/tz-001-relay.md`, the [node parser](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/docs.rs#L178-L191) reads revision as a string, parses an unsigned integer and defaults to 1. Numeric YAML `revision: 2` would silently become 1; `revision: "2"` would yield 2. Our numeric 1 masks this difference. The [graph builder](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/check.rs#L416-L441) writes `active`, not the document's approval status.
+
+The [scanner](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/code_anchor.rs#L42-L108) recognizes tokens such as `// @doc-anchor RelayTimer` and `// @see docs://CTR-001` on comment-prefixed lines. It records file hash and location, not a binding to a declaration. [Deep coverage](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/check.rs#L223-L310) looks for valid links to neighboring node types in either direction; terminal types get 100% without checking code. [Staleness](https://github.com/bimawa/KnowledgeQuery/blob/471790c666329555b8fc0f5d9f4c9699faf740f5/kq-core/src/db.rs#L245-L286) compares a valid link's detection time with its **source** node's later update. Re-inserting the link refreshes it. A target-only edit need not flag the link, even if it changes the required behavior.
+
+## Proposed offline record
+
+**Freeze intent.** Check in the source repository, commit and path, exact Markdown bytes, ID, integer revision, status and a versioned canonical rule including assumptions and observation point. Digest the document and rule separately. Reject missing or ambiguous IDs, mismatched revisions or digests, and unsupported schemas. Never substitute the nearest search hit. A digest cannot establish that prose and rule agree. Require a maintainer's recorded decision binding both digests before release; a draft permits experiments only. Record the human choice in a new revision that names its predecessor. An agent cannot approve its own change.
+
+**Bind each claim.** Key it by the rule digest, property, assumptions, implementation and dependency digests, tool versions, command, bounds and target profile. Retain source commits, the snapshot reference, result and output artifact digest. Store these files with the inputs so builds and review need neither a live model nor a database.
+
+For [CTR-001 revision 1](../specs/CTR-001-relay-timer.md), draft **D** keeps the sampled start on an unexpired active Start. [Experiment 003](003-relay-policies.md) compares the Rust reference against independent unwrapped deadlines on the host. Its first distinguishing trace within bounds is `Start 0, Start 1, Tick 5000` ms: **OFF** for Ignore, **ON** for Restart. Record a counterexample to Restart under D, not two conforming implementations. A separate research relation **W** would allow keeping or replacing the sampled start only in that case. Under W the same trace exposes a choice. W needs its own identity; it is not a revision of D.
+
+**Follow dependencies.** Link source checks to the implementation, target builds to their inputs and artifacts, and physical measurements to the flashed image, board revision, instrumentation and a separate hardware contract. A host trace establishes neither proof nor pin timing. Keep historical results but mark dependent claims stale when an input changes. A board change invalidates its measurements, not the host comparison. A prose-only edit requires fresh approval even if rule checks remain reusable.
+
+## Next experiment — adapter acceptance test
+
+With network and database absent, import the draft twice and require identical claim keys and a blocked release. Request revision 1 but supply numeric revision 2 under the same ID: require an explicit mismatch. In a separate fixture with a test approval, change only the active-Start rule and require rejection of the old approval. Try attaching D's verdict to W; reject it despite identical trace bytes. If the verdict survives or an unrelated board edit forces a host rerun, the proposed dependency boundary fails.
