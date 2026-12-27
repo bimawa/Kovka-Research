@@ -2,7 +2,7 @@
 
 **Question** — Does an LLM need conventional programming syntax to repair the relay? At the same budget, compare edits to readable text with typed operations on the same program. Can either improve correct repairs without increasing wrong approvals?
 
-**Status** — Proposed study. [P0](009-semantic-pipeline.md) uses a deterministic Smith enumerator, not an LLM. [P1 input parity](010-peer-inputs.md) now exercises text and typed edits on the host. Neither run measures model performance or human review.
+**Status** — Proposed model and reviewer study. [P0](009-semantic-pipeline.md) uses a deterministic Smith enumerator, not an LLM. [P1 input parity](010-peer-inputs.md) exercises text and typed edits. [The offline judge](011-offline-judge.md) freezes the tasks and scores scripted submissions through both inputs. None of these runs measures model performance or human review.
 
 ## What to borrow
 
@@ -47,6 +47,6 @@ Hold out new wordings, timestamps and mutations from demonstrations and feedback
 Score first and final successes per assigned task, including invalid submissions, timeouts and unknowns in the denominator. Apply the same criteria to both interfaces:
 
 - **D:** require a valid in-scope program, [finite Anvil acceptance](005-verification.md) and agreement on every held-out sample. Leave clean controls unchanged.
-- **W:** omit examples favoring either policy. Require a clarification showing two W-conforming choices and a replayable difference in sampled commands, not a guessed default.
+- **W:** omit examples favoring either policy. Require a clarification showing two W-conforming choices and a replayable difference in sampled commands, not a guessed default. Either order is valid. A difference at any sample counts, even if the final commands agree. Reject a false or out-of-order suffix even after a real difference.
 
 Report paired differences, repair counts, validation failures and incorrect “ready” verdicts. Randomize reviewers between source/tests first and contract/traces first, with identical source access and blinded generation method. Measure detection, false alarms, decision time, source openings and confident wrong approvals. Reject an improvement claim if only parsing improves or false confidence rises. Passing finite cases cannot establish general correctness.

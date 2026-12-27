@@ -12,6 +12,7 @@
 | [008](008-traceability.md) | Which evidence still applies after a change? | KnowledgeQuery source review and offline adapter proposal |
 | [009](009-semantic-pipeline.md) | Can the same relay checks expose both a permitted choice and a broken RESET? | P0: exhaustive abstract transitions, bounded host replay of generated Rust and RV32IMC cross-build |
 | [010](010-peer-inputs.md) | Do text and typed edits yield the same programs, errors and replay? | P1: 216 tables, diagnostic locations and bounded host replay; no model trials |
+| [011](011-offline-judge.md) | Can a paired judge distinguish a repair, a clarification and a confident guess? | P1: frozen offline tasks, scripted scoring and held-out replay; no model trials |
 
 ## Adding an experiment
 

@@ -4,7 +4,7 @@ Start with [the Kovka vision](vision.md) for the design principles and success c
 
 Kovka is a working name for a systems language designed for collaboration between engineers and coding agents. The engineer should be able to review intent, edge cases and evidence, then open the low-level code when layout, timing or hardware behavior matters.
 
-**Resume here:** [010 — peer inputs](../research/010-peer-inputs.md) records the first P1 gate and pins the code. From `Kovka/`, run `sh scripts/check.sh` for tests, the RV32IMC library build and both host examples. The [roadmap](roadmap.md) separates the completed parity check from proposed model trials.
+**Resume here:** [011 — offline paired judge](../research/011-offline-judge.md) pins the latest P1 run and [010](../research/010-peer-inputs.md) covers input parity. From `Kovka/`, run `sh scripts/check.sh` for tests, the RV32IMC library build and both host examples. The [roadmap](roadmap.md) separates the two offline gates from proposed model trials.
 
 ## Where the design started
 
@@ -28,11 +28,13 @@ The [finite check](decisions/ADR-003-finite-relay.md) covers abstract transition
 
 Keep the shared diagnostic priority: zero pulse, duplicates in `KEYS` order, then missing keys in `KEYS` order. For a duplicate, report the second occurrence of the selected key. Machine needs both `id` and the zero-based index in the submitted array because IDs may repeat. Human reports a byte range. Missing `Active.Start` is an error, not permission to choose.
 
-## Next task — prepare a paired study offline
+**Offline judge.** Hammer now issues the same tasks through both adapters. D requires a repair of Restart or a broken RESET, or an unchanged clean program. W requires two admitted alternatives and a trace with different sampled commands at any step, in either order. Validate every event and claim, including the suffix. A single W-admitted program is still a guess. Idle `Keep` is outside the paired domain even when Anvil accepts it.
 
-Freeze two equivalent edit tasks and the scoring rules from [007](../research/007-agent-generation.md). Keep held-out cases separate from prompts and diagnostics. Dry-run the judge with a correct repair under D, a request for clarification under W and a confident but incorrect answer. Reject any edit to the contract or a stale input snapshot. Separate syntax errors from structural and behavioral errors.
+Keep versions, exact base bytes or typed records, snapshot digests, checks and assumptions bound to each assignment. Never edit a contract to repair a candidate. Keep held-out data and verdicts out of feedback. Score first and last responses over all assignments, including invalid responses, timeouts and unknowns. The limit is three attempts, not three repairs. These are scripted controls, not model scores.
 
-The current harness does not call a model, score agents or settle the language syntax. Do not start paid trials without separate authorization.
+## Next task — review a trial protocol before running it
+
+Use [007](../research/007-agent-generation.md) to prepare a reviewable, costed protocol. Specify the two input presentations, tool budgets, public feedback, model and tokenizer versions, seeds and pairing order. Separate decoding constraints from the representation. Treat the published cases in 011 as public regressions; reserve new wordings, mutations and timestamps for a future blinded run. Do not run a model or spend money without separate authorization. Neither input is the preferred language syntax.
 
 ## Open design questions
 

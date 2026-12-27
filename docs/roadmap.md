@@ -4,7 +4,7 @@
 
 **Decisions for this experiment:** [Human and Machine are peers](decisions/ADR-002-peer-inputs.md) at one checked semantic boundary. [Generation, checking, search and lowering are separate](decisions/ADR-003-finite-relay.md) responsibilities in the Rust workspace, not separate services. The [vision](vision.md) is broader than these decisions. Neither a winning interface nor a repeated START policy has been selected.
 
-**P0 and P1 input parity complete.** [003](../research/003-relay-policies.md) compared hand-written policies. [009](../research/009-semantic-pipeline.md) records the finite check, bounded host replay and RV32IMC build. [010](../research/010-peer-inputs.md) covers both inputs. The P0 waves below preserve the original plan. The agent and reviewer studies and P2–P3 remain proposals. See [the project brief](handoff.md) for the next task.
+**P0 and both offline P1 gates complete.** [003](../research/003-relay-policies.md) compared hand-written policies. [009](../research/009-semantic-pipeline.md) records the finite check, bounded host replay and RV32IMC build. [010](../research/010-peer-inputs.md) covers both inputs and [011](../research/011-offline-judge.md) the paired judge. The P0 waves below preserve the original plan. The agent and reviewer studies and P2–P3 remain proposals. See [the project brief](handoff.md) for the next task.
 
 ## P0 — Make one decision reproducible
 
@@ -47,7 +47,7 @@ sh ./scripts/check.sh
 
 **Input gate passed.** Human parses the experimental relay notation. Machine supplies typed records directly. Both paths agreed on all 216 representative tables and rejected a missing `Active.Start`; omission is not W. Neither producer bypasses validation or calls the other. This checks the harness, not the hypothesis.
 
-**Proposed study.** Prepare paired tasks from [004](../research/004-language-core.md) and keep the judge and held-out cases independent. Freeze the two edit interfaces, diagnostics and budgets before trials.
+**Offline judge.** [011](../research/011-offline-judge.md) checks the D repair and W clarification paths on scripted pairs. Freeze a fresh held-out corpus before any model trial: published fixtures are regression tests, not secret evaluation data. Pin the prompt, model, tokenizer, decoding, tool limits and budget accounting before collecting results.
 
 Then give **the same model both interfaces** in fresh, paired trials. Hold operations, tasks, examples, model revision, seeds, feedback and repair budget fixed. Separate representation from constrained decoding. Count schema or tool descriptions, calls and retries in the cost. Follow [007](../research/007-agent-generation.md): measure first and final held-out success, tokens, repairs and confident wrong answers. Require a repair under D and a replayable clarification under W. Better parsing alone is not a win. If correctness falls or false confidence rises, reject the claimed advantage; report ties and limits rather than choosing a syntax by default.
 

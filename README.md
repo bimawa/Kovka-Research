@@ -12,7 +12,7 @@ Our first case is a five-second relay timer with a wrapping millisecond clock. T
 
 [Experiment 009](research/009-semantic-pipeline.md) records exhaustive checks of a finite transition model, bounded host comparisons of generated Rust and an RV32IMC library build. These results are not a formal proof or a board measurement.
 
-**P1 input parity.** [Experiment 010](research/010-peer-inputs.md) compared independent Human (experimental text) and Machine (typed record) edits. All 216 tables agreed on canonical IR, contract verdicts and bounded replay. The proposed [model comparison](research/007-agent-generation.md) has not run.
+**P1 offline checks.** [Experiment 010](research/010-peer-inputs.md) compared independent Human (experimental text) and Machine (typed record) edits. All 216 tables agreed on canonical IR, contract verdicts and bounded replay. [Experiment 011](research/011-offline-judge.md) scores scripted repairs and clarification requests. A valid implementation alone does not answer an ambiguous requirement. The [model comparison](research/007-agent-generation.md) has not run.
 
 ## Read the project
 
