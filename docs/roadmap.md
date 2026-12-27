@@ -4,7 +4,7 @@
 
 **Decisions for this experiment:** [Human and Machine are peers](decisions/ADR-002-peer-inputs.md) at one checked semantic boundary. [Generation, checking, search and lowering are separate](decisions/ADR-003-finite-relay.md) responsibilities in the Rust workspace, not separate services. The [vision](vision.md) is broader than these decisions. Neither a winning interface nor a repeated START policy has been selected.
 
-**P0 complete; P1 next.** [009](../research/009-semantic-pipeline.md) records the finite relay check, bounded host replay and RV32IMC library build. [003](../research/003-relay-policies.md) is the earlier hand-written comparison. The P0 waves below preserve the original plan and reproduction gates; P1 onward are proposals, not observed results. See [the project brief](handoff.md) for the next task.
+**P0 and P1 input parity complete.** [003](../research/003-relay-policies.md) compared hand-written policies. [009](../research/009-semantic-pipeline.md) records the finite check, bounded host replay and RV32IMC build. [010](../research/010-peer-inputs.md) covers both inputs. The P0 waves below preserve the original plan. The agent and reviewer studies and P2–P3 remain proposals. See [the project brief](handoff.md) for the next task.
 
 ## P0 — Make one decision reproducible
 
@@ -43,9 +43,11 @@ sh ./scripts/check.sh
 
 ## P1 — Compare Human and Machine first
 
-**Hypothesis:** a model can solve the same tasks as reliably or more cheaply through typed operations than through editable text. P0 tests a common representation, not this hypothesis. Human is a proposed readable text input; Machine supplies typed records directly. Neither must pass through the other. No grammar or transport is fixed.
+**Hypothesis:** a model can solve the same tasks as reliably or more cheaply through typed operations than through editable text. No grammar or transport is fixed.
 
-After P0, two input owners can independently prepare paired tasks from [004](../research/004-language-core.md); a third owner keeps the judge and held-out cases private. First require equivalent edits in both orders to yield the same canonical rules, outcomes and error keys. Map errors back to source spans or record IDs. Reject a missing `Active.Start` in both paths; it is not W. A path that bypasses validation or needs a text round trip fails this gate.
+**Input gate passed.** Human parses the experimental relay notation. Machine supplies typed records directly. Both paths agreed on all 216 representative tables and rejected a missing `Active.Start`; omission is not W. Neither producer bypasses validation or calls the other. This checks the harness, not the hypothesis.
+
+**Proposed study.** Prepare paired tasks from [004](../research/004-language-core.md) and keep the judge and held-out cases independent. Freeze the two edit interfaces, diagnostics and budgets before trials.
 
 Then give **the same model both interfaces** in fresh, paired trials. Hold operations, tasks, examples, model revision, seeds, feedback and repair budget fixed. Separate representation from constrained decoding. Count schema or tool descriptions, calls and retries in the cost. Follow [007](../research/007-agent-generation.md): measure first and final held-out success, tokens, repairs and confident wrong answers. Require a repair under D and a replayable clarification under W. Better parsing alone is not a win. If correctness falls or false confidence rises, reject the claimed advantage; report ties and limits rather than choosing a syntax by default.
 

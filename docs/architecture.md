@@ -8,11 +8,11 @@ For `Start 0, Start 1, Tick 5000` ms, Ignore ends **OFF**, Restart **ON**. Resta
 
 ## Two inputs, one program
 
-[ADR-002](decisions/ADR-002-peer-inputs.md) treats **Human** (future editable text) and **Machine** (typed records) as independent producers. Requiring Machine to print and reparse text would make a grammar compulsory. Allowing it to bypass validation would give it different semantics. Human should not need an agent to edit the same program.
+[ADR-002](decisions/ADR-002-peer-inputs.md) treats **Human** (experimental editable text) and **Machine** (typed records) as independent producers. Requiring Machine to print and reparse text would make a grammar compulsory. Allowing it to bypass validation would give it different semantics. Human should not need an agent to edit the same program.
 
 Both routes submit a duration and rows to `Program::from_rules` in `kovka-ir`. A nonzero pulse and exactly one action per mode/event key yield a canonical six-row program. Row order, text spans and record IDs do not determine behavior. The interpreter expires the pulse first, applies the selected action, then samples once. Structural acceptance says nothing about whether the result satisfies D or W.
 
-Only the typed route exists today. [P1](roadmap.md) would compare the same [editable fragment](../research/004-language-core.md) through both routes before [paired agent trials](../research/007-agent-generation.md). No grammar, wire format or model advantage follows from this design.
+[Experiment 010](../research/010-peer-inputs.md) exercised both routes on the same six action slots. The host harness compares structural errors by key, not location: a duplicate points to a byte range in Human and to the original array index plus record ID in Machine. Locations apply to one input snapshot. No permanent grammar, wire format or [agent performance result](../research/007-agent-generation.md) follows from this experiment.
 
 ## Components
 

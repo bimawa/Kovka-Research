@@ -2,7 +2,7 @@
 
 **Question** — Does an LLM need conventional programming syntax to repair the relay? At the same budget, compare edits to readable text with typed operations on the same program. Can either improve correct repairs without increasing wrong approvals?
 
-**Status** — Proposed study. The [finite relay experiment](../docs/decisions/ADR-003-finite-relay.md) uses a deterministic Smith enumerator, not an LLM. It exercises typed records, not a text parser, agent editing tools or a wire format. No model or reviewer results are claimed.
+**Status** — Proposed study. [P0](009-semantic-pipeline.md) uses a deterministic Smith enumerator, not an LLM. [P1 input parity](010-peer-inputs.md) now exercises text and typed edits on the host. Neither run measures model performance or human review.
 
 ## What to borrow
 
@@ -12,7 +12,7 @@
 
 ## Two peer interfaces, one program
 
-[ADR-002](../docs/decisions/ADR-002-peer-inputs.md) makes **Human** and **Machine** first-class inputs. Human would parse readable, hand-editable text. Machine supplies typed records directly; future tools could inspect a rule by key and replace its action. Neither must pass through the other. Both submit the same pulse and rules for structural validation and canonicalization into the same typed IR. The IR defines what executes. JSON could carry a tool request or a diagnostic; it is neither the semantics nor a requirement to generate source or a syntax tree.
+[ADR-002](../docs/decisions/ADR-002-peer-inputs.md) makes **Human** and **Machine** first-class inputs. Human parses experimental relay text. Machine supplies typed records directly. Both can replace an action by key, then submit the pulse and rules to the same validator. Neither must pass through the other. The IR defines what executes. JSON could carry a tool request or a diagnostic; it is neither the semantics nor a requirement to generate source or a syntax tree.
 
 For a paired trial, freeze expiry, event order and sampling as in the [relay core](004-language-core.md). Fix the pulse at 5,000 ms. Expose exactly six action slots: one per mode/event pair. Offer `Clear` or `SaveNow` when idle and also `Keep` when active (`Keep` while idle duplicates `Clear`). Both interfaces can express the same 216 tables. Before comparing agents, require each table to yield identical canonical IR through both routes, regardless of row order. Require the same structural errors for missing or duplicate keys and a zero pulse. Keep parser and tool-envelope failures separate.
 
@@ -32,7 +32,7 @@ A proposed common diagnostic, shown in JSON:
  "sample":2,"expected":"OFF","actual":"ON"}
 ```
 
-Keep codes, rule keys, fields and replay data stable across interfaces. Only provenance differs: a text span or the originating record and tool operation. Lines start at one; byte columns within the line and sample indices start at zero; ranges exclude the end. The second Start moves expiry to 5001. The output first differs at sample 2 in [experiment 003](003-relay-policies.md). Replacing `save_now` with `keep` and a typed `SetAction(Active, Start, Keep)` should produce the same repaired IR. Revalidate and replay independently after either edit.
+Keep codes, rule keys, fields and replay data stable across interfaces. Only provenance differs: a text span or the originating record ID, index and tool operation. In this proposed JSON format, lines start at one; byte columns within the line and sample indices start at zero; ranges exclude the end. The second Start moves expiry to 5001. The output first differs at sample 2 in [experiment 003](003-relay-policies.md). Replacing `save_now` with `keep` and a typed `SetAction(Active, Start, Keep)` should produce the same repaired IR. Revalidate and replay independently after either edit.
 
 Pin [CTR-001 draft revision 1](../specs/CTR-001-relay-timer.md) (**D**) or [EXP-001 revision 1](../specs/EXP-001-relay-choice.md) (**W**) by digest alongside the checker, assumptions, tests and candidate base. Version the study’s IR schema, text notation, tool operations, transport and diagnostic schema separately. Reject mismatched versions, stale bases and out-of-scope patches. Restart violates D. W separately permits keeping or replacing the saved start on an unexpired active Start. It does not revise D. Only a separate human decision can authorize a new revision; rerun affected checks.
 

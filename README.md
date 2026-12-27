@@ -12,7 +12,7 @@ Our first case is a five-second relay timer with a wrapping millisecond clock. T
 
 [Experiment 009](research/009-semantic-pipeline.md) records exhaustive checks of a finite transition model, bounded host comparisons of generated Rust and an RV32IMC library build. These results are not a formal proof or a board measurement.
 
-**Next: P1.** Compare edits to the same relay rules through Human (experimental text) and Machine (typed records). Both must reach the same structural checks and canonical program without passing through each other. Test that parity before comparing LLM performance.
+**P1 input parity.** [Experiment 010](research/010-peer-inputs.md) compared independent Human (experimental text) and Machine (typed record) edits. All 216 tables agreed on canonical IR, contract verdicts and bounded replay. The proposed [model comparison](research/007-agent-generation.md) has not run.
 
 ## Read the project
 
